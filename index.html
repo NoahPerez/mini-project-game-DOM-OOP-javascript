@@ -3,15 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <!-- Google Fonts for Retro Game Style -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <title>Space and Alien</title>
   </head>
   <body>
     <main>
-      <div id="intro-game">
-        <button id="start-game">Start Mission</button>
+      <!-- #game-intro is initially shown on the game start screen -->
+      <div id="game-intro">
+        <img src="./images/logo.png" alt="" class="logo-img" />
+       
+        
+        <img src="./images/newspaceship.png" alt="arrows-img" class="spaceship-img" />
+        <img src="./images/Use-up-down-right-and-.png" alt="arrows-img" class="controls-imgs" />
+        <img src="./images/space-to-Shot-.png" alt="arrows-img" class="controls-imgs" />
+         <button id="start-button">Start Game</button>
+        <img src="./images/arrows.png" alt="" class="arrows-img" />
       </div>
 
-      <div></div>
+      <div id="game-container">
+        <div id="stats-container">
+          <h2>Stats</h2>
+          <p>Score: <span id="score">0</span></p>
+          <p>Lives: <span id="lives"></span></p>
+        </div>
+        <!-- #game-screen is initially hidden using CSS style display: none -->
+        <div id="game-screen"></div>
+      </div>
+
+      <!-- #game-end is initially hidden using CSS style display: none -->
+      <div id="game-end">
+        <img src="./images/logo.png" alt="" class="logo-img" />
+        <img src="./images/game-over-sucker-.png" alt="game-over-img" class="game-over-img" /> <img src="./images/Boss_1_A_Large.png" alt="space-ship-img" class="cavela-img" />
+        <img src="./images/High-Scores.png" alt="high-scores-img" class="high-scores-img" />
+        <div class="high-scores-container">
+          <ol id="high-scores" class="high-scores-list">
+            
+          </ol>
+          
+
+        </div>
+        
+        <button id="restart-button">Restart</button>
+      </div>
     </main>
+    <!-- player.js is linked above the others so they have access -->
+    <script type="text/javascript" src="./js/projectile.js"></script>
+    <script type="text/javascript" src="./js/player.js"></script>
+    <script type="text/javascript" src="./js/obstacle.js"></script>
+    <script type="text/javascript" src="./js/game.js"></script>
+    <script type="text/javascript" src="./js/scripts.js"></script>
   </body>
 </html>
