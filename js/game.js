@@ -114,7 +114,10 @@ class Game {
       if (didCollide) {
         this.obstacles.splice(i, 1);
         currentObstacle.element.remove();
-        this.lives--;
+        
+        // Subtract the obstacle's specific damage amount (1 or 2)
+        this.lives -= currentObstacle.damage;
+        
         this.generateHarts();
         this.horn.play();
         i--;
@@ -139,8 +142,8 @@ class Game {
         const currentProjectile = this.projectiles[j];
 
         if (currentProjectile.didCollide(currentObstacle)) {
-          // Add a point for shooting the obstacle
-          this.score++;
+          // Add points based on the obstacle type (1 for UFO, 2 for Boss)
+          this.score += currentObstacle.points;
           this.scoreElement.innerText = this.score;
 
           //remove the obstacle
@@ -175,7 +178,12 @@ class Game {
 
     //this adds a new obstacle to the array every so many frames
     if (this.counter % 50 === 0) {
-      this.obstacles.push(new Obstacle());
+      // 20% chance to spawn a Boss, 80% chance to spawn a normal UFO
+      if (Math.random() < 0.2) {
+        this.obstacles.push(new BossObstacle());
+      } else {
+        this.obstacles.push(new Obstacle());
+      }
     }
 
     // clean up projectiles that went off screen
